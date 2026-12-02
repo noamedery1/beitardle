@@ -2594,8 +2594,33 @@ header .meta #clubBtn svg{width:15px;height:15px}
     await bans();
     if (S().banned && S().banned.has(uid())) return say("הכינוי הזה הורחק בעקבות דיווח. לפניות: techbynoam@gmail.com");
     if (S().ensureTerms && !(await S().ensureTerms())) return;
-    const nick = await askNick(); if (!nick) return;
+    /* שחזור אחרי התקנה מחדש: ה-uid חדש, אבל הכינוי מוכר. "זה אני" מעתיק את
+       התוצאות של הרשומה הישנה ל-uid החדש ומוחק אותה — בלי שורה כפולה בטבלה.
+       ponytail: מי שיודע קוד+כינוי יכול "לשחזר" שחקן פעיל — כמו שכל מי שיודע
+       את הקוד כבר יכול למחוק חבר (m פתוח לכתיבה). אימות אמיתי דורש Firebase Auth. */
+    let m = {};
+    try { m = (await call("GET", `${gp(x)}/m`)) || {}; } catch (e) {}
+    const same = n => String(n || "").trim().toLowerCase();
+    let nick, prev = null;
+    for (;;) {
+      nick = await askNick(); if (!nick) return;
+      prev = Object.keys(m).find(id => id !== uid() && same(m[id] && m[id].n) === same(nick)) || null;
+      if (!prev) break;
+      const v = await S().vModal(`<b>כבר יש בקבוצה שחקן בשם "${esc(nick)}"</b><br>אם זה אתה (למשל אחרי התקנה מחדש של האפליקציה), אפשר לשחזר את המקום שלך עם כל התוצאות.`,
+        [{ id: "me", label: "זה אני — שחזור", primary: true }, { id: "other", label: "זה לא אני" }]);
+      if (v === "me") break;
+      if (v !== "other") return;
+      await say("בחרו כינוי אחר, כדי שלא יהיו שני שחקנים באותו שם.");
+    }
     try { await call("PUT", `${gp(x)}/m/${uid()}`, { n: nick }); } catch (e) { return say("לא הצלחנו להצטרף. נסו שוב."); }
+    if (prev) {
+      try {
+        const r = (await call("GET", `${gp(x)}/r`)) || {}, me = uid();
+        await Promise.all(Object.entries(r).filter(([, b]) => b && b[prev] != null && b[me] == null)
+          .map(([d, b]) => call("PUT", `${gp(x)}/r/${d}/${me}`, b[prev]).catch(() => {})));
+        await call("DELETE", `${gp(x)}/m/${prev}`);
+      } catch (e) {}
+    }
     saveMine([...mine(), x]);
     await postTo(x);
     openTab();
@@ -2772,12 +2797,25 @@ header .meta #clubBtn svg{width:15px;height:15px}
     const nm = S1.names[other] || "", { w, l, t } = record(x, g, me, other), n = w + l + t;
     const verdict = !n ? "עוד לא שיחקתם באותו יום." : w > l ? "אתה מוביל 💪" : w < l ? `${esc(nm)} מוביל 👀` : "שוויון מוחלט 🤝";
     const s = S(), isBlocked = s.blocked && s.blocked.has(other);
+    let host = null; try { host = await call("GET", `${gp(x)}/host`); } catch (e) {}
     const v = await sheet(`<h3>אתה מול ${esc(nm)}</h3><div class="gsub2">כל יום ששניכם שיחקתם — מי קיבל יותר נקודות</div>` +
       (n ? `<div class="gscore"><div><b>${w}</b>אתה</div><div class="dash">–</div><div><b>${l}</b>${esc(nm)}</div></div>${t ? `<div class="gsub2 c">${t} תיקו</div>` : ""}` : "") +
       `<div class="gsub2 c">${verdict}</div>`,
-      [{ id: "report", label: "🚩 דיווח על הכינוי" },
+      [...(host === me ? [{ id: "kick", label: `🚪 הסרת ${esc(nm)} מהקבוצה` }] : []),
+       { id: "report", label: "🚩 דיווח על הכינוי" },
        { id: "block", label: isBlocked ? "↩️ ביטול חסימה" : `⛔ חסימת ${esc(nm)}`, danger: !isBlocked }], col);
+    if (v === "kick") return kick(x, other, nm);
     if (v === "report" || v === "block") return moderate(x, other, nm, v);
+  }
+
+  /* מנהל הקבוצה מסיר חבר — למשל רשומה ישנה שנשארה אחרי התקנה מחדש. בלי דיווח
+     ובלי חסימה; התוצאות נשארות בשרת אבל יוצאות מהטבלה (השורות נבנות מ-m). */
+  async function kick(x, id, nm) {
+    const v = await S().vModal(`<b>להסיר את "${esc(nm)}" מהקבוצה?</b><br>הוא ייצא מהטבלה. אם הוא עדיין משחק, הוא יוכל להצטרף שוב עם הקוד.`,
+      [{ id: "ok", label: "הסרה", primary: true }, { id: "no", label: "ביטול" }]);
+    if (v !== "ok") return;
+    try { await call("DELETE", `${gp(x)}/m/${id}`); } catch (e) { return say("לא הצלחנו להסיר. נסו שוב."); }
+    render();
   }
 
   /* דיווח / חסימה — כמו בקרב החברים */
