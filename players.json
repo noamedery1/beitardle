@@ -1,5 +1,5 @@
 {
- "v": "s3-3054eed92c",
+ "v": "s3-9731a7b4a6",
  "order": [
   "beitar",
   "hapoel-bs",
@@ -7568,7 +7568,8 @@
     "בני חדד",
     "חסוס רואדה",
     "לי און מזרחי",
-    "אוראל חורב"
+    "אוראל חורב",
+    "דוד דגו"
    ]
   },
   "hapoel-bs": {
@@ -14347,7 +14348,8 @@
     "עדן בן בסט",
     "איברהים בסיט",
     "דור מיכה",
-    "איתי שכטר"
+    "איתי שכטר",
+    "ניקולאס פלצ'וק"
    ]
   },
   "maccabi-ta": {
@@ -21897,7 +21899,8 @@
     "אדוארדו גררו",
     "חואן פבלו קולינאס",
     "קיקו בונדוסו",
-    "גיורא שפיגל"
+    "גיורא שפיגל",
+    "יוסף סורינוב"
    ]
   },
   "maccabi-haifa": {
@@ -29568,7 +29571,8 @@
     "סיידו יאיא",
     "רמי גרשון",
     "דור חוגי",
-    "רומן פץ"
+    "רומן פץ",
+    "שי בירוק"
    ]
   },
   "hapoel-ta": {
@@ -38447,7 +38451,8 @@
     "מאיר פרץ",
     "רז טויזר",
     "עומר פדידה",
-    "פיליפ מנה"
+    "פיליפ מנה",
+    "רוי ברנס"
    ]
   }
  },
@@ -49756,7 +49761,8 @@
     "שמעון גרשון",
     "רוי רביבו",
     "אמציה לבקוביץ'",
-    "תאי בריבו"
+    "תאי בריבו",
+    "עופר מזרחי"
    ]
   }
  },
@@ -49787,7 +49793,8 @@
    "champ,pos:FW,dec:2020|club:hapoel-bs,foreign,club:maccabi-ta",
    "champ,foreign,nat|dec:1990,club:hapoel-ta,club:hapoel-bs",
    "pos:GK,pos:FW,champ|dec:2010,club:maccabi-ta,club:hapoel-bs",
-   "dec:2020,champ,nat|club:maccabi-haifa,club:maccabi-ta,pos:FW"
+   "dec:2020,champ,nat|club:maccabi-haifa,club:maccabi-ta,pos:FW",
+   "dec:2010,foreign,pos:FW|champ,club:maccabi-haifa,club:hapoel-bs"
   ],
   "hapoel-bs": [
    "pos:FW,dec:2010,pos:GK|club:beitar,club:maccabi-ta,nat",
@@ -49815,7 +49822,8 @@
    "pos:GK,nat,dec:2010|club:maccabi-ta,club:beitar,champ",
    "champ,pos:FW,pos:GK|dec:2020,club:maccabi-haifa,foreign",
    "champ,pos:FW,dec:1990|club:beitar,foreign,club:maccabi-haifa",
-   "pos:FW,pos:GK,nat|club:hapoel-ta,club:maccabi-haifa,dec:2000"
+   "pos:FW,pos:GK,nat|club:hapoel-ta,club:maccabi-haifa,dec:2000",
+   "dec:2020,nat,champ|pos:FW,club:beitar,club:maccabi-ta"
   ],
   "maccabi-ta": [
    "pos:FW,pos:GK,dec:2010|nat,foreign,club:hapoel-bs",
@@ -49843,7 +49851,8 @@
    "dec:2000,foreign,nat|club:hapoel-bs,club:hapoel-ta,champ",
    "champ,pos:GK,foreign|dec:2020,club:hapoel-bs,club:hapoel-ta",
    "foreign,dec:2010,nat|pos:GK,club:beitar,champ",
-   "nat,foreign,dec:2010|pos:FW,club:maccabi-haifa,club:beitar"
+   "nat,foreign,dec:2010|pos:FW,club:maccabi-haifa,club:beitar",
+   "pos:FW,foreign,pos:GK|club:maccabi-haifa,dec:1990,club:hapoel-ta"
   ],
   "maccabi-haifa": [
    "nat,dec:2000,champ|club:hapoel-bs,pos:GK,pos:FW",
@@ -49871,7 +49880,8 @@
    "foreign,nat,pos:GK|club:hapoel-ta,dec:2000,club:hapoel-bs",
    "pos:GK,pos:FW,dec:2000|club:maccabi-ta,nat,champ",
    "nat,pos:GK,pos:FW|dec:1990,club:hapoel-bs,club:hapoel-ta",
-   "pos:GK,pos:FW,dec:2010|club:hapoel-ta,club:maccabi-ta,champ"
+   "pos:GK,pos:FW,dec:2010|club:hapoel-ta,club:maccabi-ta,champ",
+   "foreign,pos:FW,nat|dec:2010,club:hapoel-bs,club:beitar"
   ],
   "hapoel-ta": [
    "dec:1990,champ,pos:FW|foreign,club:maccabi-ta,club:hapoel-bs",
@@ -49899,7 +49909,8 @@
    "pos:GK,dec:2010,pos:FW|club:hapoel-bs,nat,club:maccabi-haifa",
    "pos:GK,dec:2000,foreign|club:maccabi-haifa,champ,club:maccabi-ta",
    "champ,dec:1990,pos:GK|club:maccabi-ta,foreign,nat",
-   "nat,pos:FW,champ|dec:1980,club:hapoel-bs,club:maccabi-haifa"
+   "nat,pos:FW,champ|dec:1980,club:hapoel-bs,club:maccabi-haifa",
+   "dec:1990,nat,foreign|club:maccabi-ta,club:maccabi-haifa,pos:GK"
   ]
  }
 }
