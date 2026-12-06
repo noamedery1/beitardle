@@ -1617,9 +1617,145 @@ header .meta #clubBtn svg{width:15px;height:15px}
 #result .card[data-rt="stats"] #comm .ctab{display:none}
 #result .card[data-rt] #comm,#result .card[data-rt] .stats{margin-top:10px}
 #result #again{min-height:44px;font-size:14px}
+/* ---------- טיפו: רגע הניצחון (ui-tifo) ---------- */
+#tifo{position:fixed;inset:0;z-index:90;display:grid;place-items:center;cursor:pointer;background:rgba(12,12,14,.5);animation:tfFade .25s ease-out both}
+@keyframes tfFade{from{background:transparent}}
+#tifo canvas{position:absolute;inset:0;width:100%;height:100%}
+#tifo .band{position:relative;width:100%;padding:26px 16px 22px;text-align:center;color:var(--on-brand,#121214);
+  background:repeating-linear-gradient(115deg,var(--brand) 0 26px,color-mix(in oklab,var(--brand) 82%,#000) 26px 52px);
+  box-shadow:0 18px 50px rgba(0,0,0,.35);transform-origin:center;animation:tfIn .45s cubic-bezier(.2,1.4,.4,1) both}
+#tifo .band::before,#tifo .band::after{content:"";position:absolute;inset-inline:0;height:10px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px)}
+#tifo .band::before{top:-10px} #tifo .band::after{bottom:-10px}
+#tifo .n{font-family:'Suez One',serif;font-size:min(30vw,150px);line-height:.9;letter-spacing:-2px;animation:tfPop .5s .25s cubic-bezier(.2,1.6,.4,1) both}
+#tifo .nm{font-weight:900;font-size:clamp(22px,7vw,34px);margin-top:6px;animation:tfUp .4s .4s ease-out both}
+#tifo .t{font-weight:700;font-size:15px;opacity:.8;animation:tfUp .4s .5s ease-out both}
+#tifo.out{animation:tfOut .35s ease-in forwards}
+#tifo.lose .band{background:repeating-linear-gradient(115deg,#5b5d66 0 26px,#4a4c54 26px 52px);color:#fff;animation:tfFlip .6s ease-out both}
+@keyframes tfIn{from{transform:scaleY(0) skewY(-6deg)}to{transform:none}}
+@keyframes tfPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes tfUp{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tfFlip{from{transform:perspective(600px) rotateX(90deg)}to{transform:none}}
+@keyframes tfOut{to{opacity:0;transform:scale(.96)}}
+@keyframes rowNear{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 3px color-mix(in oklab,var(--brand) 60%,#fff)}}
+.row.almost .tiles{animation:rowNear .7s .5s ease-out 1;border-radius:9px}
+@media (prefers-reduced-motion:reduce){#tifo .band,#tifo .n,#tifo .nm,#tifo .t{animation:none}#tifo canvas{display:none}.row.almost .tiles{animation:none}}
+/* ============================================================
+   לוח המגרש (ui-pitch, דצמבר 2026) — עיצוב ברירת המחדל, עם מתג חזרה
+   לקלאסי (.uiToggle, store "sportdel:ui"). בלי body.ui-pitch שום כלל כאן
+   לא חל חוץ מהסתרת #pz. הלוגיקה ב-pitchPaint() ב-engine.js.
+   ============================================================ */
+#pz,#pzHd{display:none}
+.uiToggle{font:inherit;cursor:pointer}
+/* בשורת כפתורי הכותרת, ליד ערכת הצבעים */
+#uiBtn{position:absolute;top:4px;inset-inline-end:156px;height:44px;margin:0;padding:0 14px;border-radius:22px;font-size:13px;font-weight:700;
+  background:var(--surface);color:var(--ui-ink);border:1.5px solid var(--ui-ctl);box-shadow:0 1px 2px rgba(var(--shadow),.08)}
+#uiBtn:hover{background:var(--hover);border-color:var(--ui-ink)}
+@media (min-width:640px){#uiBtn{top:6px}}
+.uiNote .uiToggle{background:none;border:0;padding:0;margin:0;width:auto;min-height:0;color:var(--ui-ink);
+  font-weight:700;text-decoration:underline;text-underline-offset:3px}
+body.ui-pitch{--navh:60px;--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom));
+  --pz-g1:#D5E6C9;--pz-g2:#C9DEBB;--pz-chalk:#FFFFFF;--pz-off:rgba(69,71,80,.16)}
+[data-theme="dark"] body.ui-pitch{--pz-g1:#1E3022;--pz-g2:#1A2A1E;--pz-chalk:rgba(255,255,255,.55);--pz-off:rgba(0,0,0,.4)}
+html[data-kind="national"] body.ui-pitch{--navh:0px}
+.ui-pitch #pz{display:block}
+.ui-pitch .wrap{padding-bottom:calc(var(--navh) + 96px + var(--sab))}
+/* ---- כותרת קומפקטית ---- */
+.ui-pitch header .meta{margin-top:8px}
+.pzTop{display:flex;align-items:center;gap:10px;margin:6px 0 8px}
+.pzCnt{font:400 26px/1 'Suez One',Georgia,serif;color:var(--ui-ink);font-variant-numeric:tabular-nums;flex:none}
+.pzCnt>span{font-size:15px;color:var(--ui-ink-2)}
+.pzPips{flex:1;display:flex;gap:3px}
+.pzPips i{flex:1;height:6px;border-radius:3px;background:var(--ui-line)}
+.pzPips i.used{background:var(--ui-ink)}
+.pzPips i.won{background:var(--brand);box-shadow:0 0 0 1px var(--ui-ink)}
+/* ---- המגרש ---- */
+.pzPitch{position:relative;height:220px;border-radius:18px;border:2px solid var(--ui-ink);
+  background:repeating-linear-gradient(180deg,var(--pz-g1) 0 27.5px,var(--pz-g2) 27.5px 55px)}
+.pzPitch::before{content:"";position:absolute;inset:8px;border:2px solid var(--pz-chalk);border-radius:10px;pointer-events:none}
+.pzPitch .box{position:absolute;left:30%;right:30%;height:30px;border:2px solid var(--pz-chalk);pointer-events:none}
+.pzPitch .box.t{top:8px;border-top:0}.pzPitch .box.b{bottom:8px;border-bottom:0}
+.pzPitch .lane{position:absolute;left:0;right:0;height:25%}
+.pzPitch .lane:first-child{border-radius:16px 16px 0 0}.pzPitch .lane:nth-child(4){border-radius:0 0 16px 16px}
+.pzPitch .lbl{position:absolute;right:14px;top:5px;font-size:12px;font-weight:900;padding:1px 8px;border-radius:99px;
+  background:var(--surface);color:var(--ui-ink);z-index:1}
+.pzPitch .lane.off{background:repeating-linear-gradient(135deg,var(--pz-off) 0 6px,transparent 6px 12px)}
+.pzPitch .lane.off .lbl{color:var(--ui-ink-2);text-decoration:line-through}
+.pzPitch .lane.on{box-shadow:inset 0 0 0 3px var(--ui-ink);background:rgba(var(--brand-rgb),.38)}
+.pzPitch .lane.on .lbl{background:var(--brand);color:var(--on-brand);box-shadow:0 0 0 1.5px var(--ui-ink)}
+.tok{position:absolute;transform:translate(16px,-50%);display:flex;align-items:center;gap:5px;z-index:2}
+.tok .disc{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;
+  background:var(--surface);color:var(--ui-ink);border:2.5px solid var(--ui-ink);position:relative}
+.tok .disc::after{content:"";position:absolute;inset:-7px;border-radius:50%;background:var(--pzr);z-index:-1;
+  -webkit-mask:radial-gradient(circle,transparent 18px,#000 19px);mask:radial-gradient(circle,transparent 18px,#000 19px)}
+.tok .nm{font-size:11px;font-weight:900;background:var(--surface);color:var(--ui-ink);padding:0 5px;border-radius:5px;
+  white-space:nowrap;max-width:76px;overflow:hidden;text-overflow:ellipsis}
+.tok.tight .nm{display:none}
+.tok.drop{animation:pzDrop .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pzDrop{0%{transform:translate(16px,-180%) scale(1.4);opacity:0}}
+.pzPitch.over .tok:not(.ans){opacity:.5}
+.tok.ans{z-index:3;transform:translate(27px,-50%)}
+.tok.ans .disc{width:54px;height:54px;font-size:22px;background:var(--brand);color:var(--on-brand);border-width:3px}
+.tok.ans .disc::after{display:none}
+.tok.ans .nm{font-size:15px;padding:2px 10px;background:var(--ui-ink);color:var(--surface);max-width:none}
+.tok.ans.lost .disc{background:var(--surface);color:var(--ui-ink)}
+/* ---- מה ידוע ---- */
+.pzSus{display:flex;justify-content:space-between;gap:8px;margin:10px 2px 6px;font-size:13px;color:var(--ui-ink-2);min-height:19px}
+.pzSus b{color:var(--ui-ink);font-weight:900}
+.pzKnow{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.pzKnow div{background:var(--surface);border:1.5px solid var(--ui-line);border-radius:10px;padding:5px 2px 6px;text-align:center;min-height:50px;min-width:0}
+.pzKnow small{display:block;font-size:11px;font-weight:700;color:var(--ui-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pzKnow b{display:block;font-size:12.5px;font-weight:900;line-height:1.15;margin-top:2px;color:var(--ui-ink);overflow-wrap:break-word}
+.pzKnow div.lock{background:var(--brand);border-color:var(--ui-ink)}
+.pzKnow div.lock small,.pzKnow div.lock b{color:var(--on-brand)}
+.pzKnow div.nar{border-color:var(--near-ui);box-shadow:inset 0 0 0 1px var(--near-ui)}
+.pzKnow div.flash{animation:pzFlash .6s ease-out}
+@keyframes pzFlash{30%{transform:scale(1.1)}}
+/* ---- השורות הקלאסיות, קומפקטיות: שורה לניחוש, החדש למעלה ---- */
+.ui-pitch #dailyView>.legend{margin-top:12px}
+.ui-pitch .pzHd:not(:empty){display:grid;grid-template-columns:86px repeat(5,1fr);gap:4px;margin:10px 0 -4px;padding-inline:4px}
+.pzHd span{font-size:11px;font-weight:700;color:var(--ui-ink-2);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui-pitch #board{flex-direction:column-reverse;gap:6px}
+.ui-pitch #board .row{display:grid;grid-template-columns:86px 1fr;align-items:center;border-radius:10px;padding:0}
+.ui-pitch #board .row .who{background:none;color:var(--ui-ink);font-size:12px;line-height:1.15;padding:4px 6px;margin:0;gap:2px;min-width:0}
+.ui-pitch #board .row .who .nm{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ui-pitch #board .row .who i{display:none}
+.ui-pitch #board .row .who .rowfix{border:0;min-height:24px;min-width:24px;padding:0;color:var(--ui-ink-2);opacity:.75;font-size:13px!important}
+.ui-pitch #board .row .who .rowfix:hover,.ui-pitch #board .row .who .rowfix:focus-visible{background:none;color:var(--ui-ink);opacity:1}
+.ui-pitch #board .row .tiles{padding:4px;gap:4px}
+.ui-pitch #board .tile{min-height:34px;padding:2px 1px;border-radius:7px}
+.ui-pitch #board .tile .k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ui-pitch #board .tile .v{font-size:min(13px,20cqi)}
+.ui-pitch #board .tile .v.long{font-size:clamp(9px,16cqi,12px)}
+.ui-pitch #board .tile.near::after{top:3px;inset-inline-start:3px;width:5px;height:5px}
+/* ---- שורת לשוניות בתחתית, שדה הניחוש מעליה (אזור האגודל) ---- */
+.ui-pitch .nav{position:fixed;inset-inline:0;bottom:0;z-index:40;max-width:520px;margin:0 auto;border-radius:0;
+  border:0;border-top:1px solid var(--ui-line);background:var(--surface);gap:6px;
+  padding:4px 10px calc(4px + var(--sab));box-shadow:0 -4px 16px rgba(var(--shadow),.08)}
+.ui-pitch .nav button,.ui-pitch .nav button:not(.on){min-height:50px;font-size:15px}
+.ui-pitch .searchbox{position:fixed;inset-inline:0;bottom:calc(var(--navh) + var(--sab));z-index:41;max-width:520px;margin:0 auto;
+  padding:14px 14px 8px;background:linear-gradient(rgba(var(--shadow),0),var(--ground) 40%)}
+.ui-pitch #sugg{top:auto;bottom:calc(100% - 10px);inset-inline:14px;max-height:min(260px,45vh);box-shadow:0 -8px 24px rgba(var(--shadow),.18)}
+.ui-pitch.pz-over .searchbox{display:none}
+/* מקלדת פתוחה: הלשוניות יורדות, השדה צמוד למקלדת (--kbd מ-visualViewport) */
+.ui-pitch.pz-typing .nav,.ui-pitch.kb .nav{display:none}
+.ui-pitch.pz-typing .searchbox{bottom:var(--kbd,0px)}
+.ui-pitch .answerbox{bottom:calc(var(--navh) + var(--sab))}
+/* טיפו על המגרש במקום על כל המסך; הקונפטי עדיין על כל המסך */
+.pzPitch #tifo{position:absolute;inset:-2px;border-radius:18px;overflow:hidden;z-index:6}
+.pzPitch #tifo canvas{position:fixed}
+.pzPitch #tifo .band{padding:12px 10px 10px}
+.pzPitch #tifo .n{font-size:60px}
+.pzPitch #tifo .nm{font-size:22px;margin-top:2px}
+.pzPitch #tifo .t{font-size:13px}
+@media (min-width:640px){.ui-pitch .wrap{padding-bottom:calc(var(--navh) + 110px)}.pzPitch{height:240px}}
+@media (prefers-reduced-motion:reduce){.tok.drop,.pzKnow div.flash{animation:none}}
 </style>
 </head>
 <body>
+<!-- לוח המגרש הוא ברירת המחדל; "classic" חוזר לעיצוב הקודם. כאן ולא
+     במנוע, כדי שהעיצוב הקלאסי לא יהבהב לפני שהסקריפטים בסוף הדף רצים. -->
+<script>try{if(localStorage.getItem("sportdel:ui")!=="classic")document.body.classList.add("ui-pitch")}catch(e){document.body.classList.add("ui-pitch")}</script>
 
 <div class="scarf"></div>
 
@@ -1630,6 +1766,7 @@ header .meta #clubBtn svg{width:15px;height:15px}
     <button id="archBtn" aria-label="ארכיון חידות" title="ארכיון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></button>
     <!-- ערכת צבעים: לפי המכשיר → ההפך → השני → חזרה. הלחיצה והתווית ב-THEME_BOOT. -->
     <button id="themeBtn" type="button" aria-label="ערכת צבעים" title="ערכת צבעים"><svg class="ts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg><svg class="td" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg><svg class="tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+    <button type="button" class="uiToggle" id="uiBtn">לעיצוב הקלאסי</button>
     <h1><a href="./" id="gameName" aria-label="ספורטדל">ספורטדל</a></h1>
     <div class="meta">
     <p class="sub">חידה <b id="pnum">#1</b> · <b id="left">8</b> ניסיונות נותרו</p>
@@ -1654,6 +1791,19 @@ header .meta #clubBtn svg{width:15px;height:15px}
   <!-- ניחוש "תאום": זהה לתשובה בכל הרמזים, שחקן אחר. לא נספר. -->
   <div id="twin" role="alert" hidden></div>
 
+  <!-- משחק אימון: שחקן אקראי, לא נספר בשום מקום (practiceGame ב-engine.js) -->
+  <div id="practiceBar" hidden><span><b>🧪 משחק אימון</b> · שחקן אקראי · לא נספר ברצף, בסטטיסטיקה ובקבוצות</span>
+    <button type="button" id="backDaily">חזרה לחידה היומית</button></div>
+
+  <!-- לוח המגרש (body.ui-pitch בלבד): מונה, מגרש ומה ידוע. pitchPaint() ב-engine.js -->
+  <div id="pz">
+    <div class="pzTop"><span class="pzCnt"><b id="pzCnt">0</b><span>/<span id="pzMax">8</span></span></span>
+      <div class="pzPips" id="pzPips" aria-hidden="true"></div></div>
+    <div class="pzPitch" id="pzPitch" role="img"><div class="box t"></div><div class="box b"></div><div id="pzField"></div></div>
+    <p class="pzSus" id="pzSus"></p>
+    <div class="pzKnow" id="pzKnow"></div>
+  </div>
+
   <div class="legend">
     <span><i class="dot y"></i> מדויק</span>
     <span><i class="dot o"></i> קרוב</span>
@@ -1661,9 +1811,7 @@ header .meta #clubBtn svg{width:15px;height:15px}
     <span><span class="ar"><svg class="arw" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1.5v11M1.8 5.7 6 1.5l4.2 4.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> גבוה/מאוחר · <span class="ar dn"><svg class="arw" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1.5v11M1.8 5.7 6 1.5l4.2 4.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> נמוך/מוקדם</span>
   </div>
 
-  <!-- משחק אימון: שחקן אקראי, לא נספר בשום מקום (practiceGame ב-engine.js) -->
-  <div id="practiceBar" hidden><span><b>🧪 משחק אימון</b> · שחקן אקראי · לא נספר ברצף, בסטטיסטיקה ובקבוצות</span>
-    <button type="button" id="backDaily">חזרה לחידה היומית</button></div>
+  <div class="pzHd" id="pzHd" aria-hidden="true"></div>
   <div id="board"></div>
   <div id="yday">
     <span id="ydayTxt"></span>
@@ -1978,6 +2126,8 @@ header .meta #clubBtn svg{width:15px;height:15px}
     <button class="x" id="closeHelp" aria-label="סגירה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <h3>איך משחקים</h3>
     <button type="button" class="tourbtn" data-tour="daily">👆 קח אותי לסיור על המסך</button>
+    <p class="uiNote">כל ניחוש עולה למגרש, בקו של העמדה שלו, ומתחת מסוכם מה כבר ידוע על השחקן.
+       מעדיפים את הרשימה הישנה? <button type="button" class="uiToggle">לעיצוב הקלאסי</button></p>
     <div class="only-club">
     <p>יש שחקן <span class="clubShort">—</span> אחד מסתורי, ויש לכם <b>8 ניסיונות</b> לגלות אותו.
        כל שם שתקלידו מחזיר חמישה רמזים — <b>עמדה, לאום, עונה ראשונה, תארים ושנת לידה</b> —
@@ -3286,7 +3436,14 @@ function render(g, instant){
          <span class="v${String(c.v).length > 6 ? " long" : ""}">${c.v}${c.ar?` <span class="ar${c.ar==="↓"?" dn":""}" role="img" aria-label="${c.ar==="↑"?"גבוה או מאוחר יותר":"נמוך או מוקדם יותר"}"><svg class="arw" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1.5v11M1.8 5.7 6 1.5l4.2 4.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:""}</span>
        </div>`).join("") + `</div>`;
   board.appendChild(row);
+  if (!instant){
+    /* "כמעט!": כל הרמזים פגעו חוץ מאחד */
+    if (cells.filter(c => c.s === "hit").length === cells.length - 1) row.classList.add("almost");
+    /* המשוב נשאר צמוד לעין — לא בורח מתחת לקפל */
+    setTimeout(() => row.scrollIntoView({behavior:"smooth", block:"nearest"}), 60);
+  }
   $("#left").textContent = MAX - guesses.length;
+  pitchPaint(!instant);
 }
 
 const askText = () => `הקלידו שם של שחקן ${club.short}…`;
@@ -3425,7 +3582,158 @@ function finish(won){
   $("#story").style.display = practice ? "none" : "";
   $("#result").classList.add("on");
   syncRtabs();
-  $("#result").scrollIntoView({behavior:"smooth", block:"nearest"});
+  pitchPaint(!restoring);
+  if (restoring) $("#result").scrollIntoView({behavior:"smooth", block:"nearest"});
+  else tifo(won, () => $("#result").scrollIntoView({behavior:"smooth", block:"nearest"}));
+}
+
+/* ---------- טיפו: רגע השיא ----------
+   פס צעיף ברוחב המסך עם התוצאה, וקונפטי בצבעי המועדון. 1.6 שניות,
+   הקשה מדלגת. רק בסיום חי — לא בשחזור משחק שכבר נגמר. */
+function tifo(won, done){
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const el = document.createElement("div");
+  el.id = "tifo"; if (!won) el.classList.add("lose");
+  el.innerHTML = `<canvas></canvas><div class="band"><div class="n">${won ? `${guesses.length}/${MAX}` : "✕"}</div>` +
+    `<div class="nm">${answer.name}</div><div class="t">${won ? (guesses.length <= 2 ? "גאונות." : guesses.length <= 4 ? "פיצחתם!" : "על הקשקש!") : "הפעם הוא ניצח"}</div></div>`;
+  /* בלוח המגרש הפס יושב על המגרש, לא על כל המסך */
+  const host = isPitch() && $("#pzPitch").offsetParent ? $("#pzPitch") : document.body;
+  host.appendChild(el);
+  if (host !== document.body) host.scrollIntoView({block: "nearest", behavior: reduce ? "auto" : "smooth"});
+  let raf, closed = false;
+  const close = () => {
+    if (closed) return; closed = true; cancelAnimationFrame(raf);
+    el.classList.add("out"); setTimeout(() => { el.remove(); done && done(); }, 340);
+  };
+  el.addEventListener("click", close);
+  setTimeout(close, won ? 1900 : 1500);
+  if (window.SportNative && SportNative.notify) SportNative.notify(won ? "SUCCESS" : "WARNING");
+  if (!won || reduce) return;
+  const cv = el.querySelector("canvas"), ctx = cv.getContext("2d"), dpr = devicePixelRatio || 1;
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+  const cs = getComputedStyle(document.documentElement);
+  const cols = [cs.getPropertyValue("--brand").trim() || "#FFC72C", "#ffffff", cs.getPropertyValue("--ink").trim() || "#111"];
+  /* דטרמיניסטי מספיק, ולא חשוב — קישוט */
+  const o = el.getBoundingClientRect();
+  const P = Array.from({length: 90}, (_, i) => ({
+    x: o.left + o.width / 2, y: o.top + o.height / 2, vx: (Math.random() - .5) * 14, vy: -Math.random() * 13 - 4,
+    w: 6 + Math.random() * 6, h: 10 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % 3]
+  }));
+  const t0 = performance.now();
+  const step = t => {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of P){
+      p.vy += .38; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2))); ctx.restore();
+    }
+    if (t - t0 < 1800) raf = requestAnimationFrame(step);
+  };
+  setTimeout(() => raf = requestAnimationFrame(step), 250);
+}
+
+/* ---------- לוח המגרש (ui-pitch) ----------
+   עיצוב ברירת המחדל: כל ניחוש הוא אסימון על מגרש, בקו של העמדה שלו,
+   ומתחת — מה שהניחושים כבר מוכיחים.
+   **כל מה שמוצג נגזר מ-compare בלבד**, כלומר ממה שהשורות כבר מראות:
+   knownFacts (של עזרת החבר) לטווחים, ו-compare מול כל מועמד לספירה.
+   השורות עצמן אותן שורות בשני העיצובים — המתג הוא מחלקה על body
+   (נקבעת כבר בראש הדף, לפני הצביעה) ו-pitchPaint נקראת תמיד. */
+const UI_KEY = GKEY("ui");
+const isPitch = () => document.body.classList.contains("ui-pitch");
+function setUi(pitch){
+  document.body.classList.toggle("ui-pitch", pitch);
+  document.querySelectorAll(".uiToggle").forEach(b => b.textContent = pitch ? "לעיצוב הקלאסי" : "לעיצוב החדש");
+}
+setUi(store.get(UI_KEY) !== "classic");
+document.addEventListener("click", e => {
+  if (!e.target.closest(".uiToggle")) return;
+  const pitch = !isPitch();
+  store.set(UI_KEY, pitch ? "pitch" : "classic");
+  setUi(pitch); pitchPaint(false);
+});
+
+const BANDS = ["FW","MF","DF","GK"];   // מלמעלה למטה: ההתקפה מול השער היריב
+const REGION_HE = {ME:"ישראל", EU:"אירופה", AF:"אפריקה", SA:"דרום אמריקה", NA:"צפון אמריקה", AS:"אסיה"};
+let pzPrev = {};
+function pitchPaint(drop){
+  if (!answer) return;
+  const n = guesses.length, won = over && n > 0 && guesses[n-1].name === answer.name;
+  document.body.classList.toggle("pz-over", over);
+  $("#pzCnt").textContent = n; $("#pzMax").textContent = MAX;
+  $("#pzPips").innerHTML = Array.from({length: MAX}, (_, i) =>
+    `<i class="${i < n ? (won && i === n-1 ? "won" : "used") : ""}"></i>`).join("");
+
+  const f = knownFacts(), pos = f.posCand;
+  let h = BANDS.map((b, i) => {
+    const off = !pos.has(b), on = pos.size === 1 && !off;
+    return `<div class="lane${off ? " off" : on ? " on" : ""}" style="top:${i*25}%"><span class="lbl">${POS_HE[b]}${off ? " ✕" : on ? " ✓" : ""}</span></div>`;
+  }).join("");
+  const per = {};
+  /* בסוף המשחק הקו של התשובה שייך לה לבד — ניחושים באותו קו היו מוסתרים מתחת לשם שלה (נמצא בבדיקת חפיפות). הם נשארים בשורות למטה. */
+  guesses.forEach((g, i) => { if (BANDS.includes(g.pos) && !(over && g.pos === answer.pos)) (per[g.pos] ??= []).push(i); });
+  const COL = {hit: "var(--brand)", near: "var(--near-ui)", miss: "var(--miss)"};
+  for (const b in per) per[b].forEach((i, k, list) => {
+    const g = guesses[i], cells = compare(g, answer);
+    const ring = cells.map((c, j) => `${COL[c.s]} ${j*20+1}% ${(j+1)*20-1}%,transparent ${(j+1)*20-1}% ${(j+1)*20+1}%`).join(",");
+    const x = list.length === 1 ? 49 : 30 + k/(list.length-1)*(list.length > 2 ? 60 : 44);
+    h += `<div class="tok${list.length > 2 ? " tight" : ""}${drop && i === n-1 && !over ? " drop" : ""}" aria-hidden="true" ` +
+         `style="right:${x}%;top:${BANDS.indexOf(b)*25 + 13.5}%;--pzr:conic-gradient(${ring})">` +
+         `<span class="disc">${i+1}</span><span class="nm">${g.name.split(" ").slice(-1)[0]}</span></div>`;
+  });
+  if (over && BANDS.includes(answer.pos))
+    h += `<div class="tok ans${won ? "" : " lost"}${drop ? " drop" : ""}" aria-hidden="true" style="right:50%;top:${BANDS.indexOf(answer.pos)*25 + 13.5}%">` +
+         `<span class="disc">${won ? "✓" : "?"}</span><span class="nm">${answer.name}</span></div>`;
+  $("#pzField").innerHTML = h;
+  $("#pzPitch").classList.toggle("over", over);
+  $("#pzPitch").setAttribute("aria-label", pos.size === 1 ? `המגרש: העמדה היא ${POS_HE[[...pos][0]]}`
+    : `המגרש: ${n} ניחושים, כל אחד בקו העמדה שלו`);
+
+  /* מה ידוע: [ערך, נעול, צומצם] לכל אחת מחמש העמודות */
+  const pc = [...pos], box = [];
+  box.push([pc.length === 1 ? POS_HE[pc[0]] : pc.length && pc.length < 4 ? pc.map(p => POS_HE[p]).join("/<wbr>") : "?", pc.length === 1, pc.length > 0 && pc.length < 4]);
+  const outs = s => s.size === 1 ? `לא ${[...s][0]}` : `${s.size} נפסלו`;
+  if (isNat()){
+    box.push(f.clubHit ? [f.clubHit, true] : f.clubOut.size ? [outs(f.clubOut), false, true] : ["?"]);
+  } else {
+    let near = f.natNear;
+    if (near){   // אזור, כשאפשר לדעת איזה: ניחוש עם לאום אחד
+      const g = guesses.find(g => g.nats.length === 1 && compare(g, answer)[1].s === "near");
+      if (g && REGION_HE[REGION[g.nats[0]]]) near = REGION_HE[REGION[g.nats[0]]];
+    }
+    box.push(f.natHit ? [f.natHit, true] : near ? [near + "?", false, true] : f.natOut.size ? [outs(f.natOut), false, true] : ["?"]);
+  }
+  const keys = isNat() ? ["הופעה 1", "הופעות", "נולד"] : ["עונה 1", "תארים", "נולד"];
+  for (const k of keys){
+    const b = f.num[k], fmt = k === "עונה 1" ? season : String;
+    const ltr = t => `<bdi dir="ltr">${t}</bdi>`;
+    const ex = b.exact ?? (b.lo != null && b.lo === b.hi ? b.lo : (b.hi === 0 && k !== "נולד" && k !== "עונה 1" && k !== "הופעה 1" ? 0 : null));
+    box.push(ex != null ? [ltr(fmt(ex)), true]
+      : b.lo != null && b.hi != null ? [ltr(`${fmt(b.lo)}–${fmt(b.hi)}`), false, true]
+      : b.hi != null ? [`עד ${ltr(fmt(b.hi))}`, false, true]
+      : b.lo != null ? [ltr(`${fmt(b.lo)}+`), false, true] : ["?"]);
+  }
+  const labels = isNat() ? ["עמדה", "מועדון", "הופעה 1", "הופעות", "נולד"] : ["עמדה", "לאום", "עונה 1", "תארים", "נולד"];
+  $("#pzKnow").innerHTML = box.map(([v, lock, nar], i) =>
+    `<div class="${lock ? "lock" : nar ? "nar" : ""}${drop && pzPrev[i] !== undefined && pzPrev[i] !== v ? " flash" : ""}">` +
+    `<small>${labels[i]}</small><b>${v}${lock ? " ✓" : ""}</b></div>`).join("");
+  pzPrev = box.map(x => x[0]);
+  $("#pzHd").innerHTML = n ? `<span></span>` + labels.map(l => `<span>${l}</span>`).join("") : "";
+
+  /* בלי מונה "N שחקנים עוד מתאימים" — אחרי 2–3 ניחושים הוא הגיע ל-1 והסגיר את התשובה */
+  $("#pzSus").innerHTML = over ? "" : n ? `<span>מה ידוע עד עכשיו</span>` : `<span>נחשו שחקן — הוא יעלה למגרש בקו שלו</span>`;
+}
+
+/* המקלדת: השדה יושב מעל שורת הלשוניות, וכשמקלידים הלשוניות יורדות
+   והשדה נצמד למקלדת. באייפון המקלדת מכסה ולא מכווצת — --kbd הוא מה
+   שהיא מכסה מלמטה (visualViewport); באנדרואיד הוא 0 והחלון מתכווץ. */
+/* רק במגע — בדסקטופ אין מקלדת שתכסה, והלשוניות נשארות */
+input.addEventListener("focus", () => { if (matchMedia("(pointer: coarse)").matches) document.body.classList.add("pz-typing"); });
+input.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== input) document.body.classList.remove("pz-typing"); }, 150));
+if (window.visualViewport){
+  const vv = window.visualViewport;
+  const kb = () => document.documentElement.style.setProperty("--kbd", Math.max(0, innerHeight - vv.height - vv.offsetTop) + "px");
+  vv.addEventListener("resize", kb); vv.addEventListener("scroll", kb);
 }
 
 /* ---------- שיתוף — עם קישור ----------
@@ -3677,6 +3985,7 @@ function practiceGame(){
   $("#practiceBar").hidden = false;
   $("#backDaily").hidden = WEB_GATE;
   $("#wa").style.display = "none";
+  pzPrev = {}; pitchPaint(false);
   input.focus();
 }
 $("#backDaily").addEventListener("click", () => { loadPuzzle(todayNo); });
@@ -3797,6 +4106,7 @@ document.addEventListener("click", e=>{ if (!e.target.closest(".searchbox")) clo
 
 /* במובייל המקלדת מסתירה את ההצעות — מגלגלים את השדה למעלה */
 input.addEventListener("focus", ()=>{
+  if (isPitch()) return;   // בלוח המגרש השדה קבוע בתחתית
   setTimeout(()=> document.querySelector(".searchbox")
     .scrollIntoView({behavior:"smooth", block:"start"}), 320);
 });
@@ -3825,7 +4135,9 @@ function loadPuzzle(n){
   $("#left").textContent = MAX;
   $("#pnum").textContent = "#" + n + (n === todayNo ? "" : " · ארכיון");
   $("#yday").classList.toggle("on", n === todayNo && todayNo > 1);
+  pzPrev = {};
   restore();
+  pitchPaint(false);
   showStreak();          // עכשיו puzzleNo נכון, אז התג באמת מופיע
   scrollTo({top:0, behavior:"smooth"});
 }
@@ -6621,6 +6933,8 @@ function migrateFromBeitardle(){
   const TOURS = {
     daily: () => [
       { t: "#guess", m: "מקלידים שם של שחקן ובוחרים אותו מהרשימה. כל ניחוש מקרב אתכם לתשובה." },
+      { t: "#pzPitch", m: "כל ניחוש עולה למגרש, בקו של העמדה שלו. קו שנפסל מקווקו, והקו הנכון נצבע בצבע המועדון." },
+      { t: "#pzKnow", m: "כאן מסוכם מה כבר ידוע על השחקן המסתורי." },
       { t: ".tour-demo, #board .row", m: "כל ניחוש מחזיר חמישה רמזים: עמדה, לאום, עונה ראשונה, תארים ושנת לידה — כל אחד בהשוואה לשחקן המסתורי." },
       { t: ".tour-demo .tile.hit, #board .row .tile.hit", m: "צבע המועדון = מדויק. הרמז הזה זהה לתשובה." },
       { t: ".tour-demo .tile.near, #board .row .tile.near", m: "גוון אחר של צבע המועדון, עם נקודה בפינה = קרוב: אותה יבשת, או שנה-שלוש הפרש." },
