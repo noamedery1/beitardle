@@ -3664,7 +3664,7 @@ function pitchPaint(drop){
   $("#pzPips").innerHTML = Array.from({length: MAX}, (_, i) =>
     `<i class="${i < n ? (won && i === n-1 ? "won" : "used") : ""}"></i>`).join("");
 
-  const f = knownFacts(), pos = f.posCand;
+  const f = seenFacts(), pos = f.posCand;
   let h = BANDS.map((b, i) => {
     const off = !pos.has(b), on = pos.size === 1 && !off;
     return `<div class="lane${off ? " off" : on ? " on" : ""}" style="top:${i*25}%"><span class="lbl">${POS_HE[b]}${off ? " ✕" : on ? " ✓" : ""}</span></div>`;
@@ -4251,6 +4251,31 @@ function knownFacts(){
     }
   }
   return { posCand, natHit, natNear, natOut, num, clubHit, clubOut, clubNear };
+}
+
+/* מה שהניחושים אומרים ישירות — צבע מדויק וכיוון החץ, בלי סף "קרוב" (±3)
+   ובלי חוק הקווים השכנים. הלוח של העיצוב החדש מציג את זה תמיד; ההסקה המלאה
+   (knownFacts) שמורה ל"שאלו חבר". בלי ההפרדה הלוח הראה "1996+" לניחוש
+   1992 ↑ — רמז שלא נמצא בשום תא, וסתירה לשורת הניחוש. אותה צורה כמו
+   knownFacts, כדי ש-pitchPaint לא ישתנה. */
+function seenFacts(){
+  let posHit = null, natHit = null, clubHit = null;
+  const posOut = new Set(), natOut = new Set(), clubOut = new Set(), num = {};
+  for (const k in NEAR_RANGE) num[k] = {lo:null, hi:null, exact:null};
+  for (const g of guesses) for (const c of compare(g, answer)){
+    if (c.k === "עמדה"){ if (g.pos) c.s === "hit" ? posHit = g.pos : posOut.add(g.pos); }
+    else if (c.k === "מועדון עיקרי"){ if (g.club) c.s === "hit" ? clubHit = g.club : clubOut.add(g.club); }
+    else if (c.k === "לאום"){ if (c.s === "hit") natHit = c.v; else for (const n of g.nats) natOut.add(NAT_HE[n] || n); }
+    else if (num[c.k]){
+      const v = RAW_OF[c.k](g), b = num[c.k];
+      if (v == null) continue;
+      if      (c.s === "hit")  b.exact = v;
+      else if (c.ar === "↑")   b.lo = Math.max(b.lo ?? -Infinity, v + 1);
+      else if (c.ar === "↓")   b.hi = Math.min(b.hi ??  Infinity, v - 1);
+    }
+  }
+  const posCand = new Set(posHit ? [posHit] : POS_ORDER.filter(p => !posOut.has(p)));
+  return { posCand, natHit, natNear: null, natOut, num, clubHit, clubOut, clubNear: [] };
 }
 
 /* ניסוח טווח. fmt ממיר ערך גולמי למחרוזת (שנה → "96/97"), ו-w
